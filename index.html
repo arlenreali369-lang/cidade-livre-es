@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cidade Livre ES — Política e Gestão Pública no Norte do Espírito Santo</title>
+  <meta
+    name="description"
+    content="Portal editorial de notícias políticas, infraestrutura, gestão municipal, disputas territoriais e dados eleitorais da região Norte do Espírito Santo."
+  />
+  <meta property="og:title" content="Cidade Livre ES — Política no Norte do Espírito Santo" />
+  <meta
+    property="og:description"
+    content="Cobertura independente e curadoria factual sobre poder público, obras e eleições no Norte capixaba."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/norte_es_hero.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="top-strip">
+        <div class="top-strip-left">
+          <span class="top-strip-date">31 de dezembro de 2026</span>
+          <span class="top-strip-note" aria-hidden="true">·</span>
+          <span class="top-strip-note">Edição Norte do Espírito Santo · Fontes públicas e veículos verificados</span>
+        </div>
+        <div class="top-strip-right">
+          <a
+            href="https://www.instagram.com/cidade_livre_es?bqrl=bnUwbjJlcnlqdWps&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ig-link"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @cidade_livre_es
+          </a>
+          <button id="theme-toggle" type="button" class="theme-btn" aria-label="Alternar tema"></button>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <div>
+          <p class="masthead-kicker">Jornalismo regional · Política &amp; Gestão Pública</p>
+          <h1 class="masthead-title">Cidade Livre <span class="accent">ES</span></h1>
+          <p class="masthead-tagline">
+            Cobertura independente e curadoria factual sobre poder público, obras, disputas territoriais e eleições no Norte capixaba.
+          </p>
+        </div>
+        <div class="masthead-actions">
+          <a href="#retrato-eleitoral" class="btn">Dados Eleições 2026</a>
+          <a href="#envie-pauta" class="btn btn-primary">Sugerir pauta</a>
+        </div>
+      </div>
+
+      <nav aria-label="Editorias e filtros" class="filter-bar">
+        <div id="category-tabs" class="category-tabs"></div>
+
+        <button
+          id="mobile-filter-toggle"
+          type="button"
+          class="mobile-filter-toggle"
+          aria-expanded="false"
+          aria-controls="filter-controls-mobile"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          Filtros
+        </button>
+
+        <div class="filter-controls-desktop">
+          <label for="city-filter-desktop" class="sr-only">Filtrar por município</label>
+          <select id="city-filter-desktop" class="select">
+            <option value="Todas">Todos os municípios</option>
+          </select>
+          <div class="search-wrap">
+            <label for="search-input-desktop" class="sr-only">Buscar notícias</label>
+            <input id="search-input-desktop" type="search" class="input" placeholder="Buscar na edição..." />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+        </div>
+      </nav>
+
+      <div id="filter-controls-mobile" class="filter-controls-mobile hidden">
+        <select id="city-filter-mobile" aria-label="Filtrar por município" class="select">
+          <option value="Todas">Todos os municípios</option>
+        </select>
+        <input id="search-input-mobile" type="search" aria-label="Buscar notícias" class="input" placeholder="Buscar por tema, cidade ou órgão..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Destaque principal + Em pauta -->
+    <section aria-labelledby="lead-heading" class="hero-grid">
+      <article id="lead-story" class="lead-card"></article>
+
+      <aside aria-label="Em pauta no Norte" class="sidebar-card">
+        <div>
+          <div class="sidebar-header">
+            <h3 class="sidebar-title">Em pauta no Norte</h3>
+            <span id="sidebar-count" class="sidebar-count"></span>
+          </div>
+          <div id="sidebar-briefs"></div>
+        </div>
+        <div class="sidebar-note">
+          Cada card desta edição resume fatos publicados por veículos independentes ou órgãos oficiais, com link direto para a fonte original.
+        </div>
+      </aside>
+    </section>
+
+    <!-- Faixa editorial de números -->
+    <section id="kpi-strip" aria-label="Indicadores em destaque" class="kpi-strip"></section>
+
+    <!-- Feed principal filtrável -->
+    <section id="noticias" aria-labelledby="feed-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Varredura regional</p>
+          <h2 id="feed-heading" class="section-title">Últimas notícias políticas da região</h2>
+        </div>
+        <div class="section-meta">
+          <span id="results-count" class="tabular-nums">9 reportagens</span>
+          <button id="reset-filters-btn" type="button" class="link-btn hidden">Limpar filtros</button>
+        </div>
+      </div>
+
+      <div id="articles-grid" class="articles-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h3>Nenhuma reportagem encontrada</h3>
+        <p>Tente selecionar outro município, limpar o termo de busca ou voltar para todas as editorias.</p>
+        <button id="empty-reset-btn" type="button" class="btn btn-primary">Ver todas as notícias</button>
+      </div>
+    </section>
+
+    <!-- Especial Eleições 2026 -->
+    <section id="retrato-eleitoral" aria-labelledby="election-heading" class="election-panel">
+      <div class="election-top">
+        <div>
+          <p class="section-kicker">Especial · Dados do TSE</p>
+          <h2 id="election-heading" class="section-title">Como votou o Norte do ES no 2º turno de 2026</h2>
+          <p class="election-subtitle">Comparação percentual de votos válidos em 13 municípios da região frente à média estadual.</p>
+        </div>
+        <div class="race-switcher" role="tablist" aria-label="Alternar disputa eleitoral">
+          <button id="tab-gov" type="button" role="tab" aria-selected="true" data-race="governador" class="race-tab active">
+            Governador
+          </button>
+          <button id="tab-pres" type="button" role="tab" aria-selected="false" data-race="presidente" class="race-tab">
+            Presidente
+          </button>
+        </div>
+      </div>
+
+      <div class="election-legend-row">
+        <div id="election-legend" class="legend-group"></div>
+        <span id="election-state-summary" class="election-summary tabular-nums"></span>
+      </div>
+
+      <div id="election-chart" class="election-chart"></div>
+
+      <div class="election-foot">
+        <p style="margin:0">
+          Dados oficiais do <strong>TSE</strong> (25/10/2026, 100% das seções apuradas), publicados por
+          <a href="https://www.folhavitoria.com.br/eleicoes/os-mapas-do-voto-no-es-como-o-capixaba-votou-nas-eleicoes-de-2026/" target="_blank" rel="noopener noreferrer">Folha Vitória</a>
+          e
+          <a href="https://www.congressoemfoco.com.br/noticia/124962/pedro-canario-lula-tem-58-77-e-vence-o-segundo-turno" target="_blank" rel="noopener noreferrer">Congresso em Foco</a>.
+        </p>
+        <p id="election-note" style="margin:0"></p>
+      </div>
+    </section>
+
+    <!-- Explore por município -->
+    <section aria-labelledby="cities-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Cobertura territorial</p>
+          <h2 id="cities-heading" class="section-title">Explore por município</h2>
+        </div>
+        <span class="section-meta">Clique em uma cidade para filtrar as notícias acima.</span>
+      </div>
+      <div id="city-pills" class="city-pills"></div>
+    </section>
+
+    <!-- Instagram & Redação Participativa -->
+    <section id="envie-pauta" class="cta-grid">
+      <div class="panel-card justify-between">
+        <div>
+          <p class="section-kicker">Acompanhe nas redes</p>
+          <h2 class="panel-title">Direto do perfil @cidade_livre_es</h2>
+          <p class="panel-desc">
+            Receba resumos de sessões legislativas, obras estaduais e municipais, decisões do MPES e pautas de interesse público do Norte do Espírito Santo.
+          </p>
+        </div>
+        <div>
+          <a
+            href="https://www.instagram.com/cidade_livre_es?bqrl=bnUwbjJlcnlqdWps&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full"
+          >
+            Seguir no Instagram ↗
+          </a>
+          <p class="panel-caption">instagram.com/cidade_livre_es</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p class="section-kicker">Redação participativa</p>
+        <h2 class="panel-title">Sugira uma pauta da sua cidade</h2>
+        <p class="panel-desc">
+          Envie sugestões de reportagem, audiências públicas e cobranças de infraestrutura (protótipo local — pronto para conectar a WhatsApp, e-mail ou Formspree).
+        </p>
+
+        <form id="tip-form" class="tip-form">
+          <div class="form-row-2">
+            <div>
+              <label for="tip-city" class="field-label">Município</label>
+              <select id="tip-city" required class="select"></select>
+            </div>
+            <div>
+              <label for="tip-contact" class="field-label">E-mail ou WhatsApp (opcional)</label>
+              <input id="tip-contact" type="text" class="input" placeholder="Para retorno da apuração" />
+            </div>
+          </div>
+          <div>
+            <label for="tip-message" class="field-label">Resumo da pauta</label>
+            <textarea
+              id="tip-message"
+              rows="3"
+              required
+              class="textarea"
+              placeholder="Descreva o fato, órgão envolvido, bairro/comunidade e link de referência se houver..."
+            ></textarea>
+          </div>
+          <div class="form-footer">
+            <span class="form-note">Demonstração front-end: os dados não são enviados a servidor.</span>
+            <button type="submit" class="btn btn-outline-primary">Registrar sugestão</button>
+          </div>
+          <div id="tip-feedback" class="tip-feedback hidden"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Cidade Livre <span class="accent">ES</span></p>
+          <p class="footer-text">
+            Portal editorial de cobertura política do Norte do Espírito Santo. Todos os fatos, datas e percentuais apresentados foram verificados em fontes públicas e veículos jornalísticos listados ao lado. As imagens são ilustrativas.
+          </p>
+        </div>
+        <div>
+          <p class="footer-sources-title">Fontes consultadas</p>
+          <ul id="footer-sources" class="footer-sources"></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Edição de referência: 31 de dezembro de 2026</span>
+        <a
+          href="https://www.instagram.com/cidade_livre_es?bqrl=bnUwbjJlcnlqdWps&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          instagram.com/cidade_livre_es ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de leitura -->
+  <div id="article-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-bar">
+        <span id="modal-eyebrow" class="modal-eyebrow"></span>
+        <button id="modal-close" type="button" class="modal-close" aria-label="Fechar leitura">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/noticias.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
